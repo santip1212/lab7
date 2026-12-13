@@ -44,12 +44,12 @@ jobs:
           git clone https://github.com/microsoft/vcpkg.git C:/vcpkg
           C:/vcpkg/bootstrap-vcpkg.bat
           C:/vcpkg/vcpkg install `
-            boost-algorithm:x64-windows-static `
-            boost-crc:x64-windows-static `
-            boost-filesystem:x64-windows-static `
-            boost-program-options:x64-windows-static `
-            boost-regex:x64-windows-static `
-            boost-uuid:x64-windows-static
+            boost-algorithm:x64-windows `
+            boost-crc:x64-windows `
+            boost-filesystem:x64-windows `
+            boost-program-options:x64-windows `
+            boost-regex:x64-windows `
+            boost-uuid:x64-windows
           C:/vcpkg/vcpkg integrate install
         shell: pwsh
 
@@ -57,7 +57,7 @@ jobs:
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake" `
-            -DVCPKG_TARGET_TRIPLET=x64-windows-static `
+            -DVCPKG_TARGET_TRIPLET=x64-windows `
             -DBoost_NO_BOOST_CMAKE=ON
         shell: pwsh
 
