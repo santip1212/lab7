@@ -71,18 +71,11 @@ public:
 
     template <typename U, std::size_t B> friend class ChunkAllocator;
 
-    /*void report(T* p, std::size_t n, bool alloc = true) const
-    {
-        std::cout << (alloc ? "Alloc: " : "Dealloc: ") << sizeof(T) * n
-                  << " bytes at " << std::hex << std::showbase
-                  << reinterpret_cast<void*>(p) << std::dec << '\n';
-    }*/
-
     [[nodiscard]] T* allocate(std::size_t n)
     {
         if (n == 0) return nullptr;
 
-        if (n > std::numeric_limits<std::size_t>::max() / sizeof(T))
+        if (n > (std::numeric_limits<std::size_t>::max)() / sizeof(T))
             throw std::bad_array_new_length();
 
         std::size_t count_to_allocate = (n > BlockSize) ? n : BlockSize;

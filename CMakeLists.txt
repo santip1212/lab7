@@ -1,9 +1,6 @@
 cmake_minimum_required(VERSION 3.15)
 project(bayan VERSION 1.0.0 LANGUAGES CXX)
 
-
-
-
 set(BOOST_ROOT "C:/msys64/ucrt64")
 set(Boost_INCLUDE_DIR "${BOOST_ROOT}/include")
 set(Boost_LIBRARY_DIR "${BOOST_ROOT}/lib")
@@ -25,5 +22,5 @@ target_link_libraries(bayan PRIVATE
   Boost::program_options
   Boost::regex
 )
-
+add_compile_definitions(NOMINMAX)
 install(TARGETS bayan RUNTIME DESTINATION bin)
