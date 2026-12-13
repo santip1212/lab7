@@ -1,6 +1,5 @@
 #include "duplicates.hpp"
 
-#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -46,7 +45,6 @@ findDuplicates(const ChunkVector<boost::filesystem::path>& files, std::uintmax_t
             continue;
         }
 
-        // std::map оставляем, так как ChunkAllocator сложно прикрутить к нему без шаблонных танцев
         std::map<std::string, ChunkVector<boost::filesystem::path>> parts;
         for (const auto& path : group.files) {
             if (readBlock(path, group.offset, size, block))

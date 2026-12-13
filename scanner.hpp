@@ -3,8 +3,6 @@
 #include <boost/filesystem.hpp>
 #include <boost/regex.hpp>
 #include <cstdint>
-#include <map>
-#include <string>
 #include "chunk_allocator.h"
 
 class Scanner {
@@ -13,7 +11,6 @@ public:
             std::uintmax_t minSize, const std::vector<std::string>& masks);
     void scan(const std::string& dir);
     
-    // Возвращаем map с ChunkVector
     const std::map<std::uintmax_t, ChunkVector<boost::filesystem::path>>& files() const { return files_; }
 
 private:
