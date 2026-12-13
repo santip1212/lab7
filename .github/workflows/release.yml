@@ -39,13 +39,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup vcpkg
-        uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgGitCommitId: 'a42af01b72c28a8e1d7b48107b33e4f286a55ef6'
+      - name: Install vcpkg and Boost
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git C:/vcpkg
+          C:/vcpkg/bootstrap-vcpkg.bat
+          C:/vcpkg/vcpkg install `
+            boost-algorithm:x64-windows-static `
+            boost-crc:x64-windows-static `
+            boost-filesystem:x64-windows-static `
+            boost-program-options:x64-windows-static `
+            boost-regex:x64-windows-static `
+            boost-uuid:x64-windows-static
+          C:/vcpkg/vcpkg integrate install
+        shell: pwsh
 
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows-static `
+            -DBoost_NO_BOOST_CMAKE=ON
+        shell: pwsh
 
       - name: Build
         run: cmake --build build --config Release
